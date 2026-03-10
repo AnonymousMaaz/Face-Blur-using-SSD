@@ -25,7 +25,7 @@ Detects faces in a live webcam feed using OpenCV's ResNet-SSD DNN model and blur
 
 ```bash
 # 1. Clone / download the project
-git clone [https://github.com/YOUR_USERNAME/face-blur-realtime.git](https://github.com/AnonymousMaaz/Face-Blur-using-SSD.git)
+git clone https://github.com/YOUR_USERNAME/face-blur-realtime.git
 cd face-blur-realtime
 
 # 2. Create a virtual environment
