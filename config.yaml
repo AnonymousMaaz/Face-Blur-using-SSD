@@ -1,0 +1,85 @@
+# ─────────────────────────────────────────────────────────────
+#  Face Blur - Real-Time Configuration
+# ─────────────────────────────────────────────────────────────
+
+model:
+  # Paths to your Caffe model files (relative to project root or absolute)
+  prototxt_path: "models/deploy.prototxt.txt"
+  model_path: "models/res10_300x300_ssd_iter_140000.caffemodel"
+
+  # Input size the model was trained on  (300 for res10_300x300)
+  input_size: 300
+
+  # Mean BGR subtraction values used during training
+  mean: [104.0, 117.0, 123.0]
+
+  # Minimum confidence to keep a detection  (0.0 – 1.0)
+  confidence_threshold: 0.7
+
+  # DNN computation backend
+  # Options: "default" | "cuda" | "opencl" | "halide" | "vulkan"
+  backend: "default"
+
+  # DNN computation target device
+  # Options: "cpu" | "cuda" | "opencl" | "myriad" | "hddl"
+  target: "cpu"
+
+
+camera:
+  # 0 = first webcam; 1 = second webcam; or an RTSP/file path string
+  index: 0
+  width: 640
+  height: 480
+  fps: 30
+
+
+blur:
+  # Blur algorithm applied to each detected face
+  # Options: "gaussian" | "pixelate" | "median"
+  method: "gaussian"
+
+  # MINIMUM kernel size — the actual kernel is auto-scaled to ~60% of the face
+  # region so a kernel_size of 51 on a 300px face uses ~181px kernel in practice.
+  # Raise this only if very small faces are still visible.
+  kernel_size: 60
+
+  # Extra pixels added to all four sides of each detected bounding box.
+  # Increase this if the chin, ears, or top of the head are still visible.
+  # 20 is a safe default; try 30–40 if you're far from the camera.
+  bbox_padding: 20
+
+  # Number of blur passes — each pass compounds the previous one.
+  # 3 passes of Gaussian is effectively indistinguishable from the original.
+  # Range: 1–10
+  blur_passes: 4
+
+  # Pixelate only: number of pixel-blocks across the face (lower = bigger squares)
+  # 6 means the face is reduced to a 6×6 mosaic — completely unrecognisable.
+  pixelate_blocks: 10
+
+  # Overlay confidence score above each bounding box
+  show_confidence: true
+
+  # Draw bounding box rectangle around detected faces
+  show_bbox: true
+
+
+display:
+  window_name: "Face Blur — Real Time"
+  show_fps: true
+
+  # Keyboard key to press to quit (single character)
+  quit_key: "q"
+
+
+performance:
+  # Max frames held in the capture queue (1–2 keeps latency minimal)
+  frame_queue_size: 2
+
+  # Resize frame before detection (speeds up inference; 0 = no resize)
+  # e.g. 480 will resize the shorter side to 480px before detecting
+  detection_resize_width: 0
+
+  # Skip every N frames during detection (0 = detect on every frame)
+  # Useful on slow hardware; blurring still applies to every displayed frame
+  skip_frames: 0
